@@ -16,6 +16,8 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const git = (args, cwd = RAIZ) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }).trim();
 
 const origem = git(['config', '--get', 'remote.origin.url']);
+// Texto opcional para o fim da mensagem do commit (ex.: créditos de coautoria).
+const rodape = process.env.RODAPE_COMMIT ? `\n\n${process.env.RODAPE_COMMIT}` : '';
 let versao = 'sem commit';
 try {
   versao = git(['rev-parse', '--short', 'HEAD']);
@@ -36,7 +38,7 @@ try {
     [
       '-c', `user.name=${git(['config', 'user.name']) || 'Districell'}`,
       '-c', `user.email=${git(['config', 'user.email']) || 'site@districell.invalid'}`,
-      'commit', '-q', '-m', `Publica o site (gerado a partir de ${versao})`,
+      'commit', '-q', '-m', `Publica o site (gerado a partir de ${versao})${rodape}`,
     ],
     temporaria,
   );
