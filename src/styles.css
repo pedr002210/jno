@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+/* Fira Sans (SIL Open Font License), hospedada junto com o site. */
+@font-face {
+  font-family: "Fira Sans";
+  src: url("./fonts/fira-sans-400.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fira Sans";
+  src: url("./fonts/fira-sans-500.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fira Sans";
+  src: url("./fonts/fira-sans-700.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fira Sans";
+  src: url("./fonts/fira-sans-800.woff") format("woff");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*
+ * Identidade: as cores do logo da Districell (laranja #F86C00 e preto)
+ * sobre a ideia de uma placa de celular: placa preta, trilhas e contatos em laranja.
+ * Texto em laranja sobre fundo claro usa "destaque" (laranja escuro), para manter o contraste.
+ */
+@theme {
+  --font-sans: "Fira Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --color-preto: #121212;
+  --color-preto-2: #1f1f22;
+  --color-preto-3: #34343a;
+  --color-preto-texto: #b4b4bc;
+  --color-laranja: #f86c00;
+  --color-laranja-escuro: #df6100;
+  --color-laranja-claro: #fff0e5;
+  --color-destaque: #b84a00;
+  --color-destaque-escuro: #963c00;
+  --color-destaque-claro: #fff0e5;
+  --color-nevoa: #f4f4f5;
+  --color-grafite: #18181b;
+  --color-ardosia: #3f3f46;
+  --color-cinza: #6b6b74;
+  --color-linha: #e4e4e7;
+  --color-linha-forte: #d0d0d6;
+  --color-whats: #13804a;
+  --color-whats-escuro: #0e6a3c;
+  --color-whats-claro: #e3f4ea;
+  --color-alerta: #b42318;
+  --color-alerta-claro: #fdecea;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: var(--color-nevoa);
+    color: var(--color-grafite);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern", "lnum";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-destaque);
+    outline-offset: 2px;
+  }
+  .sobre-preto :focus-visible {
+    outline-color: var(--color-laranja);
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+}
+
+@utility sem-barra {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Resposta ao ponteiro: cartões e atalhos sobem 2px; botões afundam ao clicar. */
+@utility ergue {
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    color 160ms ease;
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -14px rgb(18 18 18 / 0.45);
+    }
+  }
+}
+
+@utility pressiona {
+  transition:
+    transform 120ms ease,
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+  &:active:not(:disabled) {
+    transform: translateY(1px) scale(0.98);
+  }
+}
+
+/* A busca da página inicial é um "chip" soldado na placa: pinos laranja em cima e embaixo. */
+.chip-busca {
+  position: relative;
+}
+.chip-busca::before,
+.chip-busca::after {
+  content: "";
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  height: 7px;
+  background: repeating-linear-gradient(90deg, var(--color-laranja) 0 6px, transparent 6px 22px);
+  opacity: 0.9;
+  pointer-events: none;
+}
+.chip-busca::before {
+  top: -9px;
+}
+.chip-busca::after {
+  bottom: -9px;
+}
+
+/* Dentro do chip branco o anel de foco é preto, para aparecer sobre o branco e sobre o laranja. */
+.chip-busca :focus-visible {
+  outline-color: var(--color-preto);
+}
+
+/* Entrada única da faixa principal: o texto sobe e as trilhas se desenham saindo da busca. */
+@keyframes entrar-cima {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes desenhar-trilha {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.entrada {
+  animation: entrar-cima 560ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.entrada-2 {
+  animation-delay: 90ms;
+}
+.entrada-3 {
+  animation-delay: 180ms;
+}
+.entrada-4 {
+  animation-delay: 270ms;
+}
+.entrada-5 {
+  animation-delay: 360ms;
+}
+.trilha {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: desenhar-trilha 1100ms cubic-bezier(0.45, 0, 0.2, 1) 380ms forwards;
+}
+.contato-trilha {
+  animation: aparecer 300ms ease-out 1250ms both;
+}
+
+/* Gaveta do carrinho e avisos: movimento só como resposta a uma ação. */
+@keyframes entrar-direita {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes subir {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.anima-gaveta {
+  animation: entrar-direita 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.anima-fundo {
+  animation: aparecer 180ms ease-out;
+}
+.anima-aviso {
+  animation: subir 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

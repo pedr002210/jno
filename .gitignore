@@ -1,0 +1,15 @@
+node_modules
+dist/
+
+# A tabela exportada do Futura tem custo e TABELA 2: nunca versione nem publique.
+dados/*
+!dados/LEIA-ME.md
+
+# Capturas geradas pelos testes de ponta a ponta
+tests/e2e/capturas/
+
+# Versão em arquivo único (gerada por npm run arquivo-unico)
+site-districell.html
+
+# Relatório da importação: uso interno, não vai para o repositório
+relatorio-importacao.md
