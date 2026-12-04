@@ -1,0 +1,23 @@
+# Configuração opcional para hospedagens Apache/LiteSpeed (Hostinger, Locaweb, KingHost...).
+
+# Arquivos com resumo no nome (app-xxxx.js/.css) e fontes podem ficar em cache por muito tempo.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff|svg|png)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # A página e o catálogo sempre são conferidos, para preços novos aparecerem logo.
+  <FilesMatch "^(index\.html|catalogo\.js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# Segurança: a tabela interna exportada do Futura nunca deve ficar acessível pelo site.
+<IfModule mod_authz_core.c>
+  <FilesMatch "(?i)^tabela.*\.(html?|xlsx?|csv)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml
+</IfModule>
