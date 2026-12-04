@@ -72,6 +72,7 @@ Cada importação gera o `relatorio-importacao.md`, com pontos do cadastro para 
 | --- | --- |
 | Telefone, WhatsApp, endereço, horário, site | `src/config/empresa.ts` |
 | Link das avaliações do Google | `src/config/empresa.ts` (`avaliacoesGoogle.url`) |
+| Fotos dos produtos | `public/assets/produtos` (veja "Fotos dos produtos" abaixo) |
 | Produtos em destaque na página inicial | `src/config/loja.ts` (`CODIGOS_EM_DESTAQUE`) |
 | Sugestões de busca da página inicial | `src/config/loja.ts` |
 | Produtos por página no catálogo | `src/config/loja.ts` |
@@ -87,6 +88,23 @@ Com o logo em alta resolução (PNG grande, SVG ou PDF), basta trocar o arquivo 
 
 **Avaliações:** hoje o link abre a empresa no Google Maps. Para um link direto, copie o link de
 compartilhamento do Perfil da Empresa no Google e cole em `avaliacoesGoogle.url`.
+
+## Fotos dos produtos
+
+Cada produto mostra a foto ao lado do nome, no catálogo, nos destaques e no carrinho. Tocar na foto amplia.
+As fotos ficam em `public/assets/produtos`, com o Cód. Interno como nome: `<codigo>.webp` (grande, até 500 px)
+e `p/<codigo>.webp` (miniatura, 160 px). Produto sem foto mostra o ícone da categoria.
+
+Para incluir ou trocar fotos, deixe os arquivos com o código no começo do nome
+(ex.: `10101 - BATERIA IPHONE 11 KING FAST.webp`) numa pasta e rode:
+
+```
+python3 scripts/fotos.py "caminho/da/pasta"
+npm run build
+```
+
+Foto com o mesmo código substitui a anterior. Fotos de códigos que ainda não estão no catálogo ficam guardadas
+e aparecem sozinhas quando o produto entrar na tabela.
 
 ## Integração futura com o Futura Sistemas
 

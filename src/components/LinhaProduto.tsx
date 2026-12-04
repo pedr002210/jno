@@ -5,6 +5,7 @@ import type { Produto } from '../catalog/tipos';
 import { EMPRESA } from '../config/empresa';
 import { formatarPreco } from '../lib/dinheiro';
 import { linkWhatsApp, mensagemConsultaPreco } from '../whatsapp/mensagem';
+import { FotoProduto } from './FotoProduto';
 import { SeletorQuantidade } from './SeletorQuantidade';
 
 const UNIDADES: Record<string, string> = { CAIXA: 'caixa', DUZIA: 'dúzia', PACOTE: 'pacote', KIT: 'kit' };
@@ -38,13 +39,16 @@ export const LinhaProduto = memo(function LinhaProduto({ produto, nivelTitulo = 
   }
 
   return (
-    // Estreito (celular): descrição | preço  /  quantidade + botão em linha inteira.
-    // Largo (@2xl, lista com 672px ou mais): descrição | preço | quantidade + botão, numa linha só.
+    // Celular (lista estreita): foto | descrição e, embaixo, o preço  /  quantidade + botão em linha inteira.
+    // Médio (@md, 448px ou mais): foto | descrição | preço  /  quantidade + botão em linha inteira.
+    // Largo (@2xl, 672px ou mais): foto | descrição | preço | quantidade + botão, numa linha só.
     <li
-      className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-3 px-4 py-4 sm:px-5 @2xl:grid-cols-[minmax(0,1fr)_auto_auto] @2xl:items-center @2xl:gap-x-6"
+      className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-2 px-4 py-4 sm:px-5 @md:grid-cols-[auto_minmax(0,1fr)_auto] @md:gap-x-4 @md:gap-y-3 @2xl:grid-cols-[auto_minmax(0,1fr)_auto_auto] @2xl:items-center @2xl:gap-x-6"
       data-testid="produto"
       data-codigo={produto.codigo}
     >
+      <FotoProduto produto={produto} className="row-span-2 h-16 w-16 @md:row-span-1 @2xl:h-[72px] @2xl:w-[72px]" />
+
       <div className="min-w-0">
         <Titulo className="text-[15px] font-medium leading-snug text-grafite [overflow-wrap:anywhere]" data-testid="descricao">
           {produto.descricao}
@@ -66,9 +70,9 @@ export const LinhaProduto = memo(function LinhaProduto({ produto, nivelTitulo = 
         </p>
       </div>
 
-      <p className="text-right @2xl:min-w-[7rem]" data-testid="preco">
+      <p className="text-left @md:text-right @2xl:min-w-[7rem]" data-testid="preco">
         {semPreco ? (
-          <span className="block max-w-[7.5rem] text-[15px] font-medium leading-snug text-ardosia @2xl:max-w-none">Preço sob consulta</span>
+          <span className="block text-[15px] font-medium leading-snug text-ardosia @md:max-w-[7.5rem] @2xl:max-w-none">Preço sob consulta</span>
         ) : (
           <span className="whitespace-nowrap text-[1.3rem] font-bold leading-tight tabular-nums tracking-tight text-grafite">
             {formatarPreco(produto.precoCentavos)}
@@ -76,7 +80,7 @@ export const LinhaProduto = memo(function LinhaProduto({ produto, nivelTitulo = 
         )}
       </p>
 
-      <div className="col-span-2 flex items-center gap-2 @2xl:col-span-1" data-testid="acoes">
+      <div className="col-span-2 mt-1 flex items-center gap-2 @md:col-span-3 @md:mt-0 @2xl:col-span-1" data-testid="acoes">
         {semPreco ? (
           <a
             href={linkWhatsApp(EMPRESA.whatsapp.numero, mensagemConsultaPreco(EMPRESA.nome, produto))}

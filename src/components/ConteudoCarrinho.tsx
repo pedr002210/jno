@@ -5,6 +5,7 @@ import { useCatalogo } from '../catalog/CatalogoContexto';
 import { EMPRESA } from '../config/empresa';
 import { formatarPreco } from '../lib/dinheiro';
 import { linkWhatsApp, mensagemPedido } from '../whatsapp/mensagem';
+import { MiniaturaProduto } from './FotoProduto';
 import { rotuloUnidade } from './LinhaProduto';
 import { SeletorQuantidade } from './SeletorQuantidade';
 
@@ -128,8 +129,19 @@ export function ConteudoCarrinho({
           const unidade = rotuloUnidade(produto.unidade) ?? 'unidade';
           return (
             <li key={produto.codigo} className="px-5 py-4" data-testid="item-carrinho" data-codigo={produto.codigo}>
-              <div className="flex items-start justify-between gap-3">
-                <p className="text-[15px] font-medium leading-snug text-grafite [overflow-wrap:anywhere]">{produto.descricao}</p>
+              <div className="flex items-start gap-3">
+                <MiniaturaProduto produto={produto} className="h-12 w-12" />
+                <div className="min-w-0 flex-1">
+                  <p className="text-[15px] font-medium leading-snug text-grafite [overflow-wrap:anywhere]">{produto.descricao}</p>
+                  <p className="mt-1 flex flex-wrap gap-x-3 text-[13px] text-cinza">
+                    <span>
+                      Cód. <span className="tabular-nums">{produto.codigo}</span>
+                    </span>
+                    <span className="tabular-nums" data-testid="preco-unitario">
+                      {formatarPreco(produto.precoCentavos)} por {unidade}
+                    </span>
+                  </p>
+                </div>
                 <button
                   type="button"
                   onClick={() => carrinho.remover(produto.codigo)}
@@ -140,14 +152,6 @@ export function ConteudoCarrinho({
                   <LuTrash2 className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
-              <p className="mt-1 flex flex-wrap gap-x-3 text-[13px] text-cinza">
-                <span>
-                  Cód. <span className="tabular-nums">{produto.codigo}</span>
-                </span>
-                <span className="tabular-nums" data-testid="preco-unitario">
-                  {formatarPreco(produto.precoCentavos)} por {unidade}
-                </span>
-              </p>
               <div className="mt-3 flex items-center justify-between gap-3">
                 <SeletorQuantidade
                   compacto

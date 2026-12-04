@@ -106,7 +106,24 @@ async function construirCatalogo(tipos) {
       if (!camposProduto.has(chave)) throw new Error(`Produto ${produto.codigo} tem um campo não permitido: "${chave}"`);
     }
   }
-  return `window.DISTRICELL_CATALOGO=${JSON.stringify(dados)};\n`;
+  const fotos = await listarFotos(new Set(dados.produtos.map((p) => p.codigo)));
+  return `window.DISTRICELL_CATALOGO=${JSON.stringify(dados)};\nwindow.DISTRICELL_FOTOS=${JSON.stringify(fotos)};\n`;
+}
+
+/**
+ * Códigos dos produtos do catálogo que têm foto em public/assets/produtos.
+ * A foto vale quando existem as duas versões: <codigo>.webp (grande) e p/<codigo>.webp (miniatura).
+ * Fotos de códigos que ainda não estão no catálogo ficam guardadas e aparecem quando o produto entrar.
+ */
+async function listarFotos(codigosDoCatalogo) {
+  const pasta = path.join(PUBLICO, 'assets', 'produtos');
+  const nomes = async (p) => (await readdir(p).catch(() => [])).filter((n) => /^\d+\.webp$/.test(n));
+  const miniaturas = new Set(await nomes(path.join(pasta, 'p')));
+  return (await nomes(pasta))
+    .filter((n) => miniaturas.has(n))
+    .map((n) => n.slice(0, -'.webp'.length))
+    .filter((c) => codigosDoCatalogo.has(c))
+    .sort((a, b) => Number(a) - Number(b));
 }
 
 function escaparHtml(texto) {
@@ -164,7 +181,8 @@ async function construir() {
 
   const kb = (texto) => `${(Buffer.byteLength(texto) / 1024).toFixed(0)} KB`;
   console.log(
-    `✓ Site gerado em dist/ (${Date.now() - inicio} ms): JS ${kb(js)}, CSS ${kb(css)}, catálogo ${kb(catalogo)}`,
+    `✓ Site gerado em dist/ (${Date.now() - inicio} ms): JS ${kb(js)}, CSS ${kb(css)}, catálogo ${kb(catalogo)}, ` +
+      `${(catalogo.match(/DISTRICELL_FOTOS=(\[.*\]);/)?.[1].match(/"/g)?.length ?? 0) / 2} produtos com foto`,
   );
 }
 
